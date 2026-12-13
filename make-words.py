@@ -3,6 +3,7 @@
 """Builds words.js: levels 1 to 5 of the app's word lists, for the web.
 
 Usage:  python make-words.py [--manifest URL|PATH] [--out PATH]
+        python make-words.py --check [--manifest URL|PATH] [--out PATH]
 
         Needs ../SYVT checked out beside this, and the network for the corpus
         manifest (see below) unless --manifest names a local copy, such as
@@ -47,6 +48,15 @@ the manifest, run this, push words.js. Cloudflare does not cache the manifest
 and this fetches it uncached, so there is nothing to wait out. Until then the
 page plays the old take.
 
+--check writes nothing. It builds words.js exactly as a run would and says
+whether the file on disk is behind it (exit 1, naming the words whose clip
+would change), then asks the bucket for every later take SYVT_CLIPS names and
+fails on any that does not answer with a clip (exit 1): a take the page names
+but the bucket has not got is a word the page plays from the take before. It
+is the last step of replacing a recording (tool/tts/README.md in the app
+repo, "Replacing one sound"): after the manifest is published, a run, then a
+--check that passes, then a push.
+
 The same file gives the tiles Germany's forms: SYVT_GERMANY maps each Swiss
 right form among the words written here to [Germany's right form, ...its
 misspellings], in the same shape as an entry, for a browser whose German is
@@ -57,13 +67,15 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 SRC = os.path.join('..', 'SYVT', 'tool', 'words')
 TTS = os.path.join('..', 'SYVT', 'tool', 'tts')
 OUT = 'words.js'
-MANIFEST = 'https://audio.syvt.me/tts/v1/manifest.json'
-USAGE = 'usage: python make-words.py [--manifest URL|PATH] [--out PATH]'
+BUCKET = 'https://audio.syvt.me/tts/v1'
+MANIFEST = BUCKET + '/manifest.json'
+USAGE = 'usage: python make-words.py [--check] [--manifest URL|PATH] [--out PATH]'
 CLIP_ID = re.compile(r'[0-9a-f]{20}')
 LANGS = ('en', 'de', 'fr')
 FREE_LEVELS = 5
@@ -78,15 +90,20 @@ from speech_key import speech_key, voice_id, voice_object  # noqa: E402
 
 
 def parse_args(argv):
-    """(manifest source, output path) from --manifest and --out."""
+    """(manifest source, output path, check only) from the command line."""
     opts = {'--manifest': MANIFEST, '--out': OUT}
+    check = False
     i = 0
     while i < len(argv):
+        if argv[i] == '--check':
+            check = True
+            i += 1
+            continue
         if argv[i] not in opts or i + 1 >= len(argv):
             raise SystemExit(USAGE)
         opts[argv[i]] = argv[i + 1]
         i += 2
-    return opts['--manifest'], opts['--out']
+    return opts['--manifest'], opts['--out'], check
 
 
 def read_manifest(src):
@@ -211,8 +228,11 @@ def voices(lang, levels, takes):
     return out, later
 
 
-def main():
-    manifest, out_path = parse_args(sys.argv[1:])
+def build(manifest):
+    """(the text of words.js, {lang: {tile: clip object}}) for a manifest.
+
+    The one way words.js is made, whether it is then written or checked.
+    """
     # first, so a manifest that cannot be had writes nothing at all
     takes, stamp = takes_of(read_manifest(manifest))
     out = io.StringIO()
@@ -279,10 +299,92 @@ def main():
                                   json.dumps(germany[swiss], ensure_ascii=False)))
     out.write('};\n')
     print('de  %d of them spelled differently in Germany' % len(shown))
+    return out.getvalue(), spoken
 
+
+def clip_url(lang, obj):
+    """voiceUrl() in the app, clipUrl() in voice.js."""
+    return '%s/%s/%s/%s.mp3' % (BUCKET, lang, obj[:2], obj)
+
+
+def on_bucket(url):
+    """(HTTP status, bytes) of a clip, fetched uncached."""
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'make-words.py', 'Cache-Control': 'no-cache'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, len(r.read())
+    except urllib.error.HTTPError as err:
+        return err.code, 0
+    except Exception as err:
+        return str(err), 0
+
+
+def stale_words(old, new):
+    """[(lang, tile, clip on disk, clip it should be)] between two words.js."""
+    pat = re.compile(r'^    (".*?"): "([0-9a-f.]+)",$')
+    def clips(text):
+        out, lang = {}, None
+        inside = False
+        for line in text.splitlines():
+            if line.startswith('window.SYVT_CLIPS'):
+                inside = True
+            elif inside and line == '};':
+                break
+            elif inside and re.match(r'^  (en|de|fr): \{$', line):
+                lang = line.strip()[:2]
+            elif inside and lang:
+                m = pat.match(line)
+                if m:
+                    out[(lang, json.loads(m.group(1)))] = m.group(2)
+        return out
+    a, b = clips(old), clips(new)
+    return sorted((k[0], k[1], a.get(k), b.get(k)) for k in set(a) | set(b)
+                  if a.get(k) != b.get(k))
+
+
+def check(text, spoken, out_path):
+    """Exit 1 if words.js is behind [text], or a take it names is missing."""
+    problems = 0
+    try:
+        with io.open(out_path, encoding='utf-8') as f:
+            on_disk = f.read()
+    except OSError:
+        on_disk = ''
+    if on_disk != text:
+        problems += 1
+        moved = stale_words(on_disk, text)
+        print('%s is behind: run python make-words.py, then commit and push it'
+              % out_path)
+        for lang, tile, was, now in moved[:20]:
+            print('  %s %s: %s -> %s' % (lang, tile, was, now))
+        if not moved:
+            print('  (the word lists changed, not the clips)')
+        elif len(moved) > 20:
+            print('  ... %d more' % (len(moved) - 20))
+    later = [(lang, tile, obj) for lang in LANGS
+             for tile, obj in spoken[lang].items() if '.' in obj]
+    for lang, tile, obj in later:
+        status, size = on_bucket(clip_url(lang, obj))
+        if status != 200 or size < 500:
+            problems += 1
+            print('%s %s: take %s answers %s (%d bytes) -- the page plays the '
+                  'take before it' % (lang, tile, obj, status, size))
+    if problems:
+        raise SystemExit(1)
+    print('%s follows the published manifest; the %d later takes it names '
+          'are all on the bucket' % (out_path, len(later)))
+
+
+def main():
+    manifest, out_path, check_only = parse_args(sys.argv[1:])
+    text, spoken = build(manifest)
+    if check_only:
+        check(text, spoken, out_path)
+        return
     with io.open(out_path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(out.getvalue())
-    print('%s  %.1f KB' % (out_path, len(out.getvalue()) / 1024))
+        f.write(text)
+    print('%s  %.1f KB' % (out_path, len(text) / 1024))
 
 
 if __name__ == '__main__':

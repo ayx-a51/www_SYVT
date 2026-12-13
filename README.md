@@ -351,8 +351,23 @@ take into `SYVT_CLIPS` from the published manifest, and the page asks for
 year.
 
 So after publishing a retake — clips first, then the manifest, as
-`tool/tts/README.md` in the app repo says — run `make-words.py` again and push
-`words.js`. Until then the page goes on playing the old take.
+`tool/tts/README.md` in the app repo says ("Replacing one sound") — run
+`make-words.py` again, check it, and push `words.js`. Until then the page goes
+on playing the old take.
+
+```
+python make-words.py          # words.js from the published manifest
+python make-words.py --check  # words.js follows it, and every take it names is on the bucket
+git add words.js && git commit -m "Voice: <word> follows its new take" && git push
+```
+
+`--check` writes nothing. It builds `words.js` the way a run would and fails
+if the file on disk is different, naming each word whose clip would change;
+then it asks the bucket for every later take `SYVT_CLIPS` names and fails on
+one that does not answer with a clip, since the page would play the take
+before it. It passes with nothing to do for a word above level 2, which the
+page never says. Run it again whenever the voice is in doubt: it needs no
+local corpus, only the network.
 
 If a take fails to load the way a 404 does, the page falls back to the take
 before it within the same word, as the app's `VoiceCache` does. A browser
@@ -408,7 +423,9 @@ python make-words.py       # ../SYVT/tool/words/*.json + the corpus manifest -> 
 ```
 
 It takes `[--manifest URL|PATH] [--out PATH]`; without them it reads the
-published manifest and writes `words.js`.
+published manifest and writes `words.js`. `--check` writes nothing and says
+whether `words.js` is behind that manifest and whether every replaced take it
+names is on the bucket (see **Replaced recordings**).
 
 1,500 words per language, each entry `[correct, ...misspellings]` — the words
 the app teaches on levels 1 to 5, one level past where the free game stops.
