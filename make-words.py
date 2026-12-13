@@ -351,7 +351,14 @@ def check(text, spoken, out_path):
             on_disk = f.read()
     except OSError:
         on_disk = ''
-    if on_disk != text:
+    # The manifest's date is in a comment line; a manifest republished for a
+    # word the page never says changes that line and nothing the page reads.
+    def dateless(t):
+        return re.sub(r'(?m)^// Takes from a?.*manifest.*\n', '', t)
+    if on_disk != text and dateless(on_disk) == dateless(text):
+        print('%s names the same clips; only the manifest date in its comment '
+              'differs (nothing to push)' % out_path)
+    elif on_disk != text:
         problems += 1
         moved = stale_words(on_disk, text)
         print('%s is behind: run python make-words.py, then commit and push it'
