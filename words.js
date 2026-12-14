@@ -4548,7 +4548,7 @@ window.SYVT_WORDS = {
 // Each value is the clip's object name: its id, or <id>.<take>
 // for a word recorded again after release, from the corpus
 // manifest's revisions when this file was written.
-// Takes from the corpus manifest generated 2026-09-20T09:48:15Z.
+// Takes from the corpus manifest generated 2026-12-13T21:23:29Z.
 window.SYVT_CLIPS = {
   en: {
     "friend": "15793f53d3a4a0a31613",
@@ -4562,7 +4562,7 @@ window.SYVT_CLIPS = {
     "until": "d1d1bc00758aa8e4ad3e",
     "lying": "c808b415da5664a1b47d",
     "fierce": "fdf6bbca33f062ad3cc6",
-    "niece": "c306e5063d668af93df4",
+    "niece": "c306e5063d668af93df4.2",
     "chief": "a8550407a9d0bfc6c94d",
     "yield": "fd9c628e28976ce3aa5e",
     "ceiling": "b2e274fcf23c7099a018",
@@ -4698,7 +4698,7 @@ window.SYVT_CLIPS = {
     "police": "0003e8875cb22a67c173",
     "office": "bab3d984633d70985c8e",
     "garage": "f99f972c456ac71d671c",
-    "tunnel": "89770e92e2771315c0b3",
+    "tunnel": "89770e92e2771315c0b3.2",
     "palace": "03fe47eabbd870b265ac",
     "factory": "9488ff755d8673a80faf",
     "luggage": "6364a9dd76fe712d05de",
@@ -4989,7 +4989,7 @@ window.SYVT_CLIPS = {
     "diary": "46c7af0f8223920ec9da",
     "balcony": "5f174da74840906d908c",
     "railway": "ed26389443f26aa83175",
-    "voyage": "b4e148429dbd006cca6c",
+    "voyage": "b4e148429dbd006cca6c.2",
     "abroad": "b8a4e9e58dc810ffc34b",
     "travel": "850db3666f27d2f35ad2",
     "stadium": "871ce3432afb9b8dee36",
@@ -5092,14 +5092,14 @@ window.SYVT_CLIPS = {
     "wallet": "805d20874b56f6afb02a",
     "against": "bd5337002c1e22546e98",
     "afford": "cda8f943cea2977a7016",
-    "arrive": "beeafe478df9d5b62bbf",
+    "arrive": "beeafe478df9d5b62bbf.2",
     "behave": "b8cfa73f4b35384e73ab",
     "borrow": "c4dc09b1b7997c134660",
     "buckle": "3f757a41f12165a9490b",
     "drawer": "16e6270b7778023b887f",
     "fault": "a0954b535313cf9a12fa",
     "flour": "c0b7899de33eab6a9f50",
-    "fought": "6421b60dad6e789c2a50",
+    "fought": "6421b60dad6e789c2a50.2",
     "frighten": "13fdce69e3f2c445ab78",
     "giant": "e4e77879053bbc227505",
     "guide": "a63bd970b4602f4b397b",
@@ -5973,7 +5973,7 @@ window.SYVT_CLIPS = {
     "effacer": "bddcbe740ffb182e335d",
     "écouter": "9ae1ba5a64841c3b69c7",
     "regarder": "2abe92e5681875dad80c",
-    "sauter": "aefa4cb465f18c826069",
+    "sauter": "aefa4cb465f18c826069.2",
     "tomber": "020c8130cfde30b88fc2",
     "réveiller": "7898a5b30a6e71d95a78",
     "trembler": "e8294ee10b6d8df79ce4",
