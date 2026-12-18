@@ -625,7 +625,8 @@ are the licences that requires be shipped with them.
 ## Legal pages and help
 
 `privacy.html`, `data_deletion.html`, `support.html` and `support-ios.html`,
-sharing `legal.css`.
+sharing `legal.css`, and the German and French versions of the first two in
+`de/` and `fr/` (see **Languages** below).
 Google Play needs a privacy-policy URL before the Android app can be listed,
 and a deletion URL alongside it. The App Store needs two of its own in App
 Store Connect: the privacy policy (under App Information) and a support URL
@@ -675,10 +676,9 @@ Each is one page in three languages: English first, under the page's own
 head, then German and French, each under a head of its own, with pills in the
 band that jump to `#en`, `#de` and `#fr` — so the app can open it straight at
 the reader's language. Help is what a German- or French-speaking parent acts
-on; the legal texts stay in English, because three versions of each would be
-three documents that must agree. German is spelled the Swiss way, as
-everywhere on this site, and every label in bold is the app's own word for it
-in that language: when the app renames a button, the pages follow.
+on. German is spelled the Swiss way, as everywhere on this site, and every
+label in bold is the app's own word for it in that language: when the app
+renames a button, the pages follow.
 
 Neither tells an iPhone reader to buy anywhere but in the app (App Review
 guidelines 3.1.1 and 3.1.3). On the shared page each store's way to buy,
@@ -692,6 +692,43 @@ The foot of each is the one place the site says who makes SYVT: A51, beside
 decision of 19 November 2026; whatever App Store Connect shows of a trader's
 contact details on the EU product pages is App Store Connect's.
 
+### Languages
+
+The game and the help pages speak English, German and French on one page
+each. The two legal pages have a page per language, as on vivevo.net, because
+a store's reviewer and a parent each read them in their own:
+
+| | English | German | French |
+|---|---|---|---|
+| privacy | `privacy.html` | `de/datenschutz.html` | `fr/confidentialite.html` |
+| deletion | `data_deletion.html` | `de/datenloeschung.html` | `fr/suppression-donnees.html` |
+
+Every one of the six carries the same set of `hreflang` alternates (`en`,
+`de`, `fr`, and `x-default` on the English page), `og:locale` with the other
+two as `og:locale:alternate`, and the EN / DE / FR switcher in the band
+(`.top .langs` in `legal.css`, which overrides the help page's jump pills of
+the same class). `sitemap.xml` lists all six, each with the same alternates.
+The German and French pages share their link preview with the store listings:
+`og-de.jpg` and `og-fr.jpg` are the Play feature graphics
+(`store/play/feature-1024x500-{de,fr}.png` in the app repo), saved as JPEG so
+that a messenger fetches them. `404.html` says its two lines in all three
+languages and sends `/de` and `/fr` to the game, which picks the reader's
+language itself.
+
+The translations follow the app's own words in each language
+(the `*_strings.dart` files and `lib/ui/overlays.dart`, and the de-DE and
+fr-FR store listings, in the app repo): German without ß, with *du* and Swiss «quotes», as on the help page;
+French with *tu* and, as on the help page, a no-break space before `? ! ; :`
+and inside « ». Neither states that one language prevails,
+as vivevo's do not.
+
+A change to an English legal page is a change to its German and French pages
+in the same commit: the same sentences, and the same "last updated" date,
+written the local way (`18. Dezember 2026`, `18 décembre 2026`). Then set the
+three pages' `<lastmod>` in `sitemap.xml` to that date. A new legal page needs
+a slug in each language, the alternates on all its versions and on no other
+page, a switcher, and its three entries in the sitemap.
+
 ### Keeping them true
 
 Keep the four pages true to what the app actually does, on both kinds of
@@ -699,7 +736,7 @@ device, and in step with the documents the stores compare them with. These
 have to agree, and a change to one is a change to all of them:
 
 - `privacy.html`, `data_deletion.html`, `support.html` and `support-ios.html`
-  here;
+  here, and the German and French legal pages in `de/` and `fr/`;
 - `store/play/data-safety.md` in the app repo, Play's Data safety answers;
 - `store/appstore/app-privacy.md`, the App Store's App Privacy answers, and
   `ios/Runner/PrivacyInfo.xcprivacy`, which declares the same data;

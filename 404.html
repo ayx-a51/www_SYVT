@@ -39,7 +39,16 @@
       // and the help page, under the names people guess for it
       "/support": "/support.html",
       "/help": "/support.html",
-      "/contact": "/support.html"
+      "/contact": "/support.html",
+      // the German and French legal pages live in de/ and fr/; the folders
+      // themselves have no page, since the game speaks all three languages
+      // at the root and picks the reader's own
+      "/de": "/",
+      "/fr": "/",
+      "/de/datenschutz": "/de/datenschutz.html",
+      "/de/datenloeschung": "/de/datenloeschung.html",
+      "/fr/confidentialite": "/fr/confidentialite.html",
+      "/fr/suppression-donnees": "/fr/suppression-donnees.html"
     };
     var here = location.pathname;
     var to = MOVED[here.toLowerCase().replace(/\/+$/, "")];
@@ -103,6 +112,10 @@
   /* Not mint on hover. Coral and mint are the game's verdict pair and carry
      meaning wherever they appear; a link that borrows one is spending that
      meaning on decoration, on a page that is already showing the mark. */
+  /* One line per language the game speaks, English first, as on the help
+     page. The link stays one link: all three lines go to the same game. */
+  .say p + p, a span + span { margin-top: 12px; }
+  a span { display: block; }
   a:hover, a:focus-visible { color: #FFFFFF; }
   a:focus-visible { outline: 1px solid #FFF7E6; outline-offset: 6px; }
   /* No entrance fade, deliberately. An `animation: ... both` starts at
@@ -127,12 +140,16 @@
   <path d="M103.41 90.99Q108.0 89.0,103.41 87.01L82.59 77.99Q78.0 76.0,78.0 81.0L78.0 97.0Q78.0 102.0,82.59 100.01Z" fill="#2DD4BF"/>
 </svg>
 
-<p>Nothing here</p>
+<div class="say">
+  <p lang="en">Nothing here</p>
+  <p lang="de">Hier ist nichts</p>
+  <p lang="fr">Rien ici</p>
+</div>
 
 <!-- Not "Play SYVT". Uppercase, letterspaced and bold, that sets the name
      as display type in a system sans, which the brand does not allow - and
      the mark above has already said it. -->
-<nav><a href="/">Back to the game</a></nav>
+<nav><a href="/"><span lang="en">Back to the game</span><span lang="de">Zurück zum Spiel</span><span lang="fr">Retour au jeu</span></a></nav>
 
 </body>
 </html>

@@ -110,6 +110,19 @@ a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius
   border-radius:999px;padding:.6em 1.25em;white-space:nowrap;
 }
 .toplink:hover{background:rgba(255,255,255,.20);border-color:rgba(255,247,230,.6)}
+/* Language switcher (EN / DE / FR) on the legal pages: it takes the free
+   space after the wordmark, so the page link follows it. The help page
+   doesn't need one: it carries all three languages itself, and its own
+   .langs pills (below) jump between them; these rules win over those. */
+.top .langs{margin:0 0 0 auto;display:flex;flex-wrap:nowrap;gap:2px}
+.top .langs a{
+  text-decoration:none;font-weight:700;font-size:.8125rem;letter-spacing:.06em;
+  border-radius:999px;padding:.6em .7em;white-space:nowrap;
+  border:1.5px solid transparent;background:none;
+}
+.top .langs a:hover{background:rgba(255,255,255,.12)}
+.top .langs a[aria-current]{background:rgba(255,255,255,.10);border-color:rgba(255,247,230,.34)}
+.top .langs~.toplink{margin-left:0}
 
 /* ---------- page head, inside the band ---------- */
 .pagehead{padding-block:clamp(10px,2vw,18px) 0}
