@@ -1665,6 +1665,8 @@
   buildWalls();
   buildPicker();
   applyLang();
+  // filled in: the panel may be seen now (syvt.css, #panel:not(.ready))
+  $("panel").classList.add("ready");
   setPhase("idle");
   requestAnimationFrame(frame);
 

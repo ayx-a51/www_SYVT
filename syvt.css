@@ -996,6 +996,16 @@ body {
   -webkit-backdrop-filter: var(--panel-blur);
 }
 #panel::-webkit-scrollbar { display: none; }
+/* The panel waits for syvt.js. Half of it is the script's to fill - the
+   world cards, the legend, the switch's labels, every word in the page's
+   own language - and a panel drawn before then is drawn short and centred,
+   and jumps up the screen as the rest arrives: the page's one layout shift,
+   on every visit. So it stays invisible until the script marks it ready
+   with everything in, and then appears whole, where it stays. If the script
+   never comes, or a syvt.js cached from before this rule does not know to
+   say so, it appears as it is after five seconds. */
+#panel:not(.ready) { visibility: hidden; animation: panelLate 0s 5s forwards; }
+@keyframes panelLate { to { visibility: visible; } }
 
 /* ------------------------------------------------------------- the mascot
 
