@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data: https://audio.syvt.me; connect-src 'self' https://audio.syvt.me; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SYVT</title>
+<title>SYVT — spelling practice game</title>
 <link rel="canonical" href="https://syvt.me/">
 <meta name="description" content="SYVT &mdash; words fall, you sort them. Swipe right if it is spelled correctly, left if it is not. Two sides, one game: a meadow and a galaxy for the children, a quiet page for the grown-ups. Play the free levels here; SYVT+ is in the app.">
 <!-- Safari's Smart App Banner, and the one place the App Store's id for SYVT
@@ -32,7 +32,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="SYVT">
+<meta property="og:site_name" content="SYVT">
+<meta property="og:title" content="SYVT — spelling practice game">
 <meta property="og:description" content="Words fall. Swipe right if it is spelled correctly, left if it is not.">
 <meta property="og:url" content="https://syvt.me/">
 <meta property="og:image" content="https://syvt.me/og.png?v=3">
@@ -42,6 +43,54 @@
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="syvt.css">
+<!-- On the day SYVT is live on the App Store: "operatingSystem" "ANDROID, IOS"
+     and https://apps.apple.com/app/id6835466219 beside Google Play in "sameAs". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "SYVT",
+      "alternateName": "SYVT – Spelling Practice Game",
+      "description": "Words fall, you sort them: swipe right if a word is spelled correctly, left if it is not. English, German and French, with mental-arithmetic sums mixed in. A meadow and a galaxy for the children, a quiet page for the grown-ups.",
+      "url": "https://syvt.me/",
+      "image": "https://syvt.me/og.png",
+      "inLanguage": [
+        "en",
+        "de",
+        "fr"
+      ],
+      "operatingSystem": "ANDROID",
+      "applicationCategory": "EducationalApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=io.a51.syvt",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=io.a51.syvt"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://a51.io/#organization",
+        "name": "A51",
+        "url": "https://a51.io/"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "SYVT",
+      "alternateName": "syvt.me",
+      "url": "https://syvt.me/",
+      "publisher": {
+        "@id": "https://a51.io/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -166,9 +215,9 @@
       <div id="brand" role="img" aria-label="SYVT"><span class="lead" aria-hidden="true">S</span><svg class="y" aria-hidden="true" focusable="false" viewBox="12 20 96 88"><defs><linearGradient id="brandY-manrope" gradientUnits="userSpaceOnUse" x1="0" y1="0.077778" x2="0" y2="122.300000"><stop class="stop-a" offset="0" stop-color="#10282c"/><stop class="stop-b" offset="1" stop-color="#1c8f87"/></linearGradient><linearGradient id="brandY-fredoka" gradientUnits="userSpaceOnUse" x1="0" y1="0.292958" x2="0" y2="124.236620"><stop class="stop-a" offset="0" stop-color="#10282c"/><stop class="stop-b" offset="1" stop-color="#1c8f87"/></linearGradient></defs><path class="glyph" fill="url(#brandY-manrope)" fill-rule="evenodd" d="M18.66 29.98Q12.0 20.0,24.0 20.0L96.0 20.0Q108.0 20.0,101.34 29.98L75.33 69.01Q72.0 74.0,72.0 80.0L72.0 98.0Q72.0 108.0,62.0 108.0L58.0 108.0Q48.0 108.0,48.0 98.0L48.0 80.0Q48.0 74.0,44.67 69.01ZM39.61 42.25Q38.36 36.38,44.23 35.13L71.61 29.31Q77.48 28.06,78.73 33.93L80.39 41.75Q81.64 47.62,75.77 48.87L48.39 54.69Q42.52 55.94,41.27 50.07Z"/></svg><span class="tail" aria-hidden="true">VT</span></div>
       </div>
 
-      <p id="tagline"></p>
+      <h1 id="tagline">Words fall from the sky. Swipe right if a word is spelled correctly — left if it’s misspelled.</h1>
 
-      <h1 id="overTitle" hidden>STACK OVERFLOW</h1>
+      <h2 id="overTitle" hidden>STACK OVERFLOW</h2>
       <div id="overStats" hidden>
         <div class="stat">
           <!-- one "i" for both columns: the same answer covers them -->

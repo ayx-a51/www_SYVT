@@ -666,7 +666,10 @@ names no other platform or store: App Review guideline 2.3.10 allows no other
 mobile platform or marketplace in an app or its metadata, and the support URL
 is metadata. A page of its own is the owner's decision of 19 November 2026. A
 change to `support.html` that holds on an iPhone or iPad is a change to
-`support-ios.html` too.
+`support-ios.html` too. Because the two say the same, `support-ios.html`
+names `support.html` as its canonical page and only `support.html` is in
+`sitemap.xml`, so search engines list the one help page; the iPhone page is
+still served at its own address for the App Store and the app.
 
 Each is one page in three languages: English first, under the page's own
 head, then German and French, each under a head of its own, with pills in the
