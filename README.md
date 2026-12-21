@@ -147,7 +147,9 @@ iPhone app is released by hand for that reason (the app repo's README,
 "Releasing on the App Store"), so the page never sends an iPhone to an app
 that is not there yet. Safari would hide the banner until then anyway: it
 shows it only on a device the app runs on, in a country where it can be had,
-never in the Simulator, and never again once closed.
+never in the Simulator, and never again once closed. Done on 21 December 2026,
+with the iPhone app's release: the tag holds `6835466219`, and the
+structured data names iOS and the App Store's page beside Google Play.
 
 The banner is on the game page only. Whoever reads the legal pages, the help
 page or a 404 came from the store or the app, and is not sold the app a

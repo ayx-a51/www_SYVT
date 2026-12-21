@@ -10,15 +10,13 @@
 <meta name="description" content="SYVT &mdash; words fall, you sort them. Swipe right if it is spelled correctly, left if it is not. Two sides, one game: a meadow and a galaxy for the children, a quiet page for the grown-ups. Play the free levels here; SYVT+ is in the app.">
 <!-- Safari's Smart App Banner, and the one place the App Store's id for SYVT
      lives: syvt.js reads it from this tag to send an iPhone or an iPad to the
-     App Store. Commented out until the iPhone app is released, and until
-     then an iPhone or an iPad is offered no store at all; on release day it
-     goes live with the app's Apple ID in place of APPLE_ID, which switches
-     on the banner and the links together (README, "Which store"). A tag
-     left with APPLE_ID in it switches on neither. Only on this page:
-     whoever reads the legal pages, the help page or the 404 came from the
-     store or the app already.
-<meta name="apple-itunes-app" content="app-id=APPLE_ID">
--->
+     App Store. Live since the iPhone app's release (21 December 2026);
+     commented out, or holding a placeholder, it switches off the banner and
+     the App Store's links together, and an iPhone or an iPad is offered no
+     store at all (README, "Which store"). Only on this page: whoever reads
+     the legal pages, the help page or the 404 came from the store or the
+     app already. -->
+<meta name="apple-itunes-app" content="app-id=6835466219">
 <meta name="theme-color" content="#1a1546">
 <!-- The tab icon is the mascot, rendered by make-icons.mjs from
      brand/favicon_drk.webp. The mark's own icons follow, kept but not
@@ -43,8 +41,8 @@
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="syvt.css">
-<!-- On the day SYVT is live on the App Store: "operatingSystem" "ANDROID, IOS"
-     and https://apps.apple.com/app/id6835466219 beside Google Play in "sameAs". -->
+<!-- SYVT on both stores: Google Play's page is the download, the App
+     Store's stands beside it in "sameAs". -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,11 +59,12 @@
         "de",
         "fr"
       ],
-      "operatingSystem": "ANDROID",
+      "operatingSystem": "ANDROID, IOS",
       "applicationCategory": "EducationalApplication",
       "downloadUrl": "https://play.google.com/store/apps/details?id=io.a51.syvt",
       "sameAs": [
-        "https://play.google.com/store/apps/details?id=io.a51.syvt"
+        "https://play.google.com/store/apps/details?id=io.a51.syvt",
+        "https://apps.apple.com/app/id6835466219"
       ],
       "offers": {
         "@type": "Offer",
@@ -267,8 +266,8 @@
 
       <!-- SYVT+ in the visitor's own store, by name: the App Store on an
            iPhone or an iPad, Google Play on Android, and on anything else
-           both, the second link carrying on the first one's sentence; an
-           iPhone or an iPad gets no row until the App Store has SYVT.
+           both, the second link carrying on the first one's sentence; with
+           the App Store's tag switched off, an iPhone or an iPad gets no row.
            syvt.js decides which, once, and fills in the hrefs. -->
       <div id="storeRow">
         <a id="storeLink" class="store" href="https://play.google.com/store/apps/details?id=io.a51.syvt" target="_blank" rel="noopener noreferrer">

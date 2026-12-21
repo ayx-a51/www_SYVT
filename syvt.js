@@ -1235,13 +1235,13 @@
 
      The App Store's numeric id for SYVT lives in one place, the Smart App
      Banner tag in index.html, and is read from there. While that tag is
-     commented out, as it is until the iPhone app is released, there is no
-     App Store to send anybody to. An iPhone or an iPad is then offered no
-     store at all: App Review opens the help page from the app, the help
-     page's wordmark leads here, and nothing it reaches that way should show
-     SYVT+ sold in another store (App Review guidelines 2.3.10 and 3.1.1).
-     Everybody else gets Google Play, as before. A tag still holding its
-     placeholder counts as no tag. */
+     commented out, as it was until the iPhone app was released on 21
+     December 2026, there is no App Store to send anybody to. An iPhone or an
+     iPad is then offered no store at all: App Review opens the help page
+     from the app, the help page's wordmark leads here, and nothing it
+     reaches that way should show SYVT+ sold in another store (App Review
+     guidelines 2.3.10 and 3.1.1). Everybody else gets Google Play, as
+     before. A tag still holding its placeholder counts as no tag. */
   var PLAY_URL = "https://play.google.com/store/apps/details?id=io.a51.syvt";
   var APP_STORE_URL = (function () {
     var tag = document.querySelector('meta[name="apple-itunes-app"]');
