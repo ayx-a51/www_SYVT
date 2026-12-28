@@ -4548,7 +4548,7 @@ window.SYVT_WORDS = {
 // Each value is the clip's object name: its id, or <id>.<take>
 // for a word recorded again after release, from the corpus
 // manifest's revisions when this file was written.
-// Takes from the corpus manifest generated 2026-12-13T21:23:29Z.
+// Takes from the corpus manifest generated 2026-12-28T10:11:55Z.
 window.SYVT_CLIPS = {
   en: {
     "friend": "15793f53d3a4a0a31613",
@@ -4665,7 +4665,7 @@ window.SYVT_CLIPS = {
     "penguin": "4a07a01759c1ee363194",
     "dolphin": "8507fc30b276f443e3b6",
     "hamster": "53352a6db084e4aef2bb",
-    "giraffe": "622067878060a28e996e",
+    "giraffe": "622067878060a28e996e.2",
     "elephant": "c48f30a24a6d8bdf0166",
     "squirrel": "189e96b695f01ec1335d",
     "feather": "1e4ce4f70f216e267598",
@@ -4724,7 +4724,7 @@ window.SYVT_CLIPS = {
     "trousers": "479a6927c651e0562fa2",
     "scarf": "db4006b14f7a205ee14b",
     "glove": "b30ba63ad5106b1d331f",
-    "blouse": "e3721233e61eb98295fc",
+    "blouse": "e3721233e61eb98295fc.2",
     "uniform": "83032aa102e82f21a5ce",
     "slipper": "a833aa1941f436b845fb",
     "finger": "ce7bf4c7ed76c21aeee9",
