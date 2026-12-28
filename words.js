@@ -4548,7 +4548,7 @@ window.SYVT_WORDS = {
 // Each value is the clip's object name: its id, or <id>.<take>
 // for a word recorded again after release, from the corpus
 // manifest's revisions when this file was written.
-// Takes from the corpus manifest generated 2026-12-28T19:52:17Z.
+// Takes from the corpus manifest generated 2026-12-28T20:05:18Z.
 window.SYVT_CLIPS = {
   en: {
     "friend": "15793f53d3a4a0a31613",
