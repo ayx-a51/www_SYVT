@@ -461,6 +461,10 @@ the GitHub UI and at the registrar, and all of it is in place: on 2026-09-15
 both `http://syvt.me/` and `https://www.syvt.me/` answered with a 301 to
 `https://syvt.me/`.
 
+`offers.json` is read by the app's SYVT+ page. `{ "version": 1, "offers": [] }`
+means no offer; the file is never deleted, since a missing file is not an
+answer the app takes.
+
 - **Pages**: Settings → Pages → deploy from branch `main`, folder `/ (root)`.
 - **DNS** for `syvt.me`: apex `A` records to the GitHub Pages addresses
   (185.199.108–111.153), and `www` as a `CNAME` to `syvt.me`.

@@ -85,9 +85,10 @@
     account, never in a SYVT account, and we cannot reach it. On an iPhone or
     iPad the recordings of words the voice has fetched are kept out of it; a
     device restored from a backup fetches them again.</p>
-    <p>Four things can still reach the internet without an account: the
-    spoken words, the date check and App Check, all described below, and a
-    purchase, which Google Play or the App Store handles. Apple tells our
+    <p>Five things can still reach the internet without an account: the
+    spoken words, the date check, App Check and the offers file of the SYVT+
+    page, all described below, and a purchase, which Google Play or the App
+    Store handles. Apple tells our
     server about an App Store purchase as well, as described under SYVT+
     below.</p>
 
@@ -294,6 +295,14 @@
     member's copy opens SYVT+ on their own Apple devices and goes no further:
     the server answers it without writing anything and passes over Apple's
     notices about it, so only the buyer's own purchase is ever recorded.</p>
+    <p>When the SYVT+ page is opened in the app, or the app comes back to it,
+    the app loads one small public file from this website,
+    <code>syvt.me/offers.json</code>, which says whether the single payment
+    costs less for a few days. The request carries nothing about you, the
+    players or the device; the server that answers sees the IP address it
+    comes from, as with any request. The app asks the store on the device for
+    its price and its country, and sends neither anywhere. Nothing of this is
+    kept once the app closes.</p>
 
     <h2>Friends-and-family codes</h2>
     <p>Redeeming a code needs an account. It sends the code, your account

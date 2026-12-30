@@ -88,9 +88,10 @@
     et iPad, les enregistrements audio des mots que la voix a téléchargés en
     sont exclus&nbsp;; un appareil restauré à partir d’une sauvegarde les
     télécharge de nouveau.</p>
-    <p>Sans compte, quatre choses peuvent tout de même passer par Internet&nbsp;:
-    les mots lus à voix haute, la vérification de la date et App Check, tous
-    décrits plus bas, et un achat, que gère Google Play ou l’App Store. Apple
+    <p>Sans compte, cinq choses peuvent tout de même passer par Internet&nbsp;:
+    les mots lus à voix haute, la vérification de la date, App Check et le
+    fichier des offres de la page SYVT+, tous décrits plus bas, et un achat,
+    que gère Google Play ou l’App Store. Apple
     informe aussi notre serveur d’un achat sur l’App Store, comme décrit plus
     bas sous SYVT+.</p>
 
@@ -328,6 +329,15 @@
     appareils Apple et ne va pas plus loin&nbsp;: le serveur y répond sans rien
     écrire et ignore les notifications d’Apple qui la concernent, de sorte que
     seul l’achat de l’acheteur lui-même est enregistré.</p>
+    <p>Quand la page SYVT+ est ouverte dans l’app, ou que l’app y revient,
+    l’app charge un petit fichier public depuis ce site,
+    <code>syvt.me/offers.json</code>, qui indique si le paiement unique coûte
+    moins cher pendant quelques jours. La requête ne contient rien sur toi,
+    sur les joueurs ni sur l’appareil&nbsp;; le serveur qui répond voit
+    l’adresse IP d’où elle vient, comme pour toute requête. L’app demande
+    à Google Play ou à l’App Store, sur l’appareil, le prix et le pays, et ne
+    les envoie nulle part.
+    Rien de tout cela n’est conservé une fois l’app fermée.</p>
 
     <h2>Codes amis et famille</h2>
     <p>Utiliser un code demande un compte. Cela envoie à notre serveur le
