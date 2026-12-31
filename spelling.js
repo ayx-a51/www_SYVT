@@ -86,7 +86,7 @@
       out.push(text(X, 40, ui.name, 4, { fill: SOFT }), line(X + 18, X + 104, 40.6));
       out.push(text(R - 62, 40, ui.date, 4, { fill: SOFT }), line(R - 48, R, 40.6));
     }
-    if (!solved) wrap(ui.say[sheet.task], 76).forEach(function (l, i, all) {
+    if (!solved) wrap(ui.say[sheet.task], 82).forEach(function (l, i, all) {
       out.push(text(X, (all.length > 1 ? 47.5 : 50) + i * 5.6, l, 4.4, { weight: 700 }));
     });
 
