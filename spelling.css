@@ -1,0 +1,84 @@
+/* The tricky-words pages, on top of legal.css: the lists of words, the
+   practice sheet and its controls, and how a sheet prints. */
+
+/* ---------- the rules, to jump to ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.4em}
+.toc a{
+  display:flex;align-items:center;min-height:44px;padding:.3em 1em;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--ground);
+  font-weight:700;font-size:.875rem;line-height:1.3;text-decoration:none;
+}
+.toc a:hover{border-color:var(--violet)}
+.card{scroll-margin-top:14px}
+
+/* ---------- the words ---------- */
+ul.pairs{
+  list-style:none;padding:0;max-width:none;margin-top:1.1em;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px;
+}
+ul.pairs li{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin:0;padding:.42em 0;border-bottom:1px solid var(--line);
+}
+.pairs b{color:var(--ink);font-weight:700;font-size:1.0625rem}
+.pairs em{font-style:normal;font-weight:800;color:var(--violet);border-bottom:2px solid var(--mint)}
+.pairs s{color:var(--ink-soft);font-size:.9375rem;text-decoration:underline wavy var(--coral) 1px;text-underline-offset:3px;margin-left:auto}
+table.pairs{width:100%;border-collapse:collapse;margin-top:1.1em}
+.pairs th{text-align:left;font-size:.8125rem;font-weight:700;color:var(--ink-soft);padding:0 12px .4em 0;vertical-align:bottom}
+.pairs td{border-bottom:1px solid var(--line);padding:.42em 12px .42em 0}
+.pairs th:last-child,.pairs td:last-child{text-align:right;padding-right:0}
+@media (max-width:480px){.pairs td b{font-size:.9375rem}.pairs td s{font-size:.875rem}.pairs th,.pairs td{padding-right:8px}}
+/* read out, not shown: "piece, not peice" */
+.aside{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card .one{margin-top:.9em}
+.one a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:.9375rem}
+
+/* ---------- the controls ---------- */
+.controls{display:grid;gap:18px;margin-top:1.6em}
+.pills{border:0;min-width:0}
+.pills legend,.pick label{display:block;font-weight:800;font-size:.9375rem;margin-bottom:.45em;color:var(--ink)}
+.pills div{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;display:block}
+.pills input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pills span{
+  display:flex;align-items:center;min-height:44px;padding:.35em 1.1em;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:.9375rem;line-height:1.25;
+}
+.pills input:hover + span{border-color:var(--violet)}
+.pills input:checked + span{background:var(--violet-mid);border-color:var(--violet-mid);color:#fff}
+.pills input:focus-visible + span,.pick select:focus-visible,.btn:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.pick select{
+  font:inherit;font-weight:700;color:var(--ink);background:#fff;width:100%;max-width:420px;min-height:48px;
+  padding:.3em .8em;border:1.5px solid var(--line);border-radius:14px;
+}
+.go{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:22px}
+.btn{
+  font-family:inherit;font-size:1rem;font-weight:800;line-height:1.2;min-height:48px;border-radius:999px;padding:.7em 1.7em;
+  border:1.5px solid var(--violet-mid);background:#fff;color:var(--violet-mid);cursor:pointer;
+}
+.btn:hover{background:var(--ground)}
+.btn.main{background:var(--violet-mid);color:#fff}
+.btn.main:hover{background:var(--violet-deep)}
+.check{display:flex;align-items:center;gap:.6em;min-height:44px;color:var(--ink-soft);font-size:.9375rem;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--violet-mid);flex:none}
+
+/* ---------- the paper ---------- */
+#sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:24px}
+@media (max-width:640px){#sheets{grid-template-columns:minmax(0,1fr)}}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -8px rgba(42,27,132,.28)}
+.paper svg{display:block;width:100%;height:auto;font-family:'Manrope',system-ui,sans-serif}
+.sheet-only .solution{opacity:.45}
+[hidden]{display:none!important}
+
+/* ---------- on paper ----------
+   Only the sheets are printed. A sheet is one SVG with the paper's own
+   proportions. The paper size is set by spelling.js (@page, no margin). */
+@media print{
+  html,body{background:#fff}
+  .hero,footer,.controls,.go,main > section:not(#sheet),#sheet > h2,#sheet > p{display:none!important}
+  main,.wrap,.card{display:block;margin:0;padding:0;width:auto;max-width:none;border:0;border-radius:0;box-shadow:none;background:none}
+  #sheets{display:block;margin:0}
+  .paper{border:0;border-radius:0;box-shadow:none;break-inside:avoid}
+  .paper + .paper{break-before:page}
+  .paper svg{max-height:99.8vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet-only .solution{display:none}
+}

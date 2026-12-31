@@ -62,6 +62,11 @@
   // the Swiss form; empty for a words.js from before they came across
   var GERMANY = window.SYVT_GERMANY || {};
 
+  /* The site's root, read off this script's own address: the same files serve
+     the three start pages, and de/ and fr/ stand one folder down. */
+  var ROOT = (document.currentScript ? document.currentScript.src : "")
+    .replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+
   // ------------------------------------------------------------- strings
 
   var I18N = {
@@ -81,6 +86,9 @@
       counterTitle: "Why {score}?",
       counterBody: "{score} is the whole free game: four levels of thirty points. Past that the words stay at level {level}, so those points come easier — they are counted beside your score rather than in it, so that every {score} means the same thing.",
       gotIt: "Got it",
+      title: "SYVT — spelling practice game",
+      footBy: "Made by", footPrivacy: "Privacy", footWords: "Spelling worksheets",
+      privacyPage: "privacy.html", wordsPage: "commonly-misspelled-words.html",
       audienceKids: "Kids", audienceGrown: "Grown-ups",
       lockBodyGrown: "This world is part of SYVT+: both of the grown-ups’ worlds and ten levels, in the app.",
       lockTitle: "A SYVT+ world",
@@ -106,6 +114,9 @@
       counterTitle: "Warum {score}?",
       counterBody: "{score} ist die ganze Gratis-Version: vier Level à dreissig Punkte. Danach bleiben die Wörter auf Level {level}, diese Punkte sind also leichter — sie werden neben deinem Punktestand gezählt und nicht darin, damit {score} überall dasselbe bedeutet.",
       gotIt: "Alles klar",
+      title: "SYVT – Rechtschreibspiel für Kinder und Erwachsene",
+      footBy: "Von", footPrivacy: "Datenschutz", footWords: "Schwierige Wörter",
+      privacyPage: "de/datenschutz.html", wordsPage: "de/schwierige-woerter.html",
       audienceKids: "Kinder", audienceGrown: "Erwachsene",
       lockBodyGrown: "Diese Welt gehört zu SYVT+: beide Welten für Erwachsene und zehn Level, in der App.",
       lockTitle: "Eine SYVT+ Welt",
@@ -131,6 +142,9 @@
       counterTitle: "Pourquoi {score} ?",
       counterBody: "{score}, c’est tout le jeu gratuit : quatre niveaux de trente points. Ensuite les mots restent au niveau {level}, donc ces points-là sont plus faciles — ils sont comptés à côté de ton score et non dedans, pour que {score} veuille toujours dire la même chose.",
       gotIt: "Compris",
+      title: "SYVT — jeu d’orthographe pour enfants et adultes",
+      footBy: "Créé par", footPrivacy: "Confidentialité", footWords: "Mots difficiles",
+      privacyPage: "fr/confidentialite.html", wordsPage: "fr/mots-difficiles.html",
       audienceKids: "Enfants", audienceGrown: "Adultes",
       lockBodyGrown: "Ce monde fait partie de SYVT+ : les deux mondes pour adultes et dix niveaux, dans l’app.",
       lockTitle: "Un monde SYVT+",
@@ -311,8 +325,26 @@
     return isFinite(n) && n > 0 ? n : 0;
   }
 
-  var lang = readPref(STORE + "lang");
+  /* A page that is one language's own - de/ and fr/ - says so in its <html>
+     tag and opens in it, whatever the browser speaks and whatever was picked
+     before: whoever follows a link to the German page gets German. That is
+     the address speaking, not the player, so nothing is remembered. The root
+     names no language and opens in the player's. */
+  var PAGE_LANG = document.documentElement.getAttribute("data-lang") || "";
+  if (LANGS.indexOf(PAGE_LANG) === -1) PAGE_LANG = "";
+
+  var lang = PAGE_LANG || readPref(STORE + "lang");
   if (LANGS.indexOf(lang) === -1) lang = BROWSER.lang;
+
+  /* On a language's own page a tap on another language takes the address
+     along, without a reload, so that a reload or a bookmark opens what is on
+     the screen. English is the root, which opens in the language just
+     remembered. A browser that will not have its address changed (a page
+     opened from disk) plays on regardless. */
+  function followLang() {
+    if (!PAGE_LANG) return;
+    try { history.replaceState(null, "", ROOT + (lang === "en" ? "" : lang + "/")); } catch (e) {}
+  }
 
   /* Which side of the game the page opens on. A player is a child unless
      they say otherwise, which is the app's own reading and the safe one; the
@@ -1295,7 +1327,7 @@
 
   function loadBadge() {
     if (!sellsApple) return;
-    var src = "img/badges/app-store-" + lang + ".svg";
+    var src = ROOT + "img/badges/app-store-" + lang + ".svg";
     modalBadgeImg.alt = t().badge;
     if (modalBadgeImg.getAttribute("src") === src) return;
     badgeLoaded = false;
@@ -1390,6 +1422,8 @@
     taglineEl.hidden = over;
     overTitle.hidden = !over;
     overStats.hidden = !over;
+    // the score's rows need the footer's room: the panel is full without it
+    if ($("foot")) $("foot").hidden = over;
     if (over) {
       overTitle.textContent = t().over;
       showScore(statScore, statScoreBonus, score);
@@ -1512,12 +1546,25 @@
     }
   }
 
+  /* A page cached from before the footer has none to fill in. */
+  function applyFoot(s) {
+    var by = $("footBy"), privacy = $("footPrivacy"), words = $("footWords");
+    if (!by || !privacy || !words) return;
+    by.textContent = s.footBy;
+    privacy.textContent = s.footPrivacy;
+    privacy.href = ROOT + s.privacyPage;
+    words.textContent = s.footWords;
+    words.href = ROOT + s.wordsPage;
+  }
+
   function applyLang() {
     var s = t();
     // The page's own language, which it now often is not English: a screen
     // reader picks its voice by it, and a browser reads it to decide whether
     // to offer a translation of German it has been told is English.
     document.documentElement.lang = lang;
+    document.title = s.title;
+    applyFoot(s);
     for (var a = 0; a < audPills.length; a++) {
       audPills[a].querySelector('[data-role="label"]').textContent =
         audPills[a].dataset.audience === "kids" ? s.audienceKids : s.audienceGrown;
@@ -1596,6 +1643,7 @@
       if (LANGS.indexOf(next) === -1) return;
       lang = next;
       writePref(STORE + "lang", lang);
+      followLang();
       // the one place the memory is emptied: the words it holds are not in
       // the pool the draw is about to use anyway
       recent = [];

@@ -20,7 +20,9 @@
 window.SYVT_SFX = (function () {
   "use strict";
 
-  var BASE = "sfx/";
+  /* Beside this file, not beside the page: de/ and fr/ play the same ten. */
+  var BASE = (document.currentScript ? document.currentScript.src : "")
+    .replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "sfx/";
 
   /* Feel._pokeGain. Louder than a game cue in the app, because a poke is
      rarer than a swipe and is the player's own doing. */

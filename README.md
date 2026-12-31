@@ -91,6 +91,52 @@ in the app. A crowded field refuses a spawn every frame until a column
 clears, and while the memory took words at the draw, each refusal pushed out
 a word that had really fallen.
 
+## The three start pages
+
+`syvt.me/` opens in the reader's language; `/de/` and `/fr/` are the same game
+at an address of their own, so that a search engine finds it in German and in
+French. They open in their language whatever the browser speaks: `<html
+data-lang>` says which, and `syvt.js` heeds it without remembering it. A tap
+on another language there changes the address along with the words.
+
+`make-pages.py` writes `de/index.html` and `fr/index.html` from `index.html`
+and the strings in `syvt.js`. **After any change to either, run it.** It also
+writes the tricky-words pages below and the entries of all six in
+`sitemap.xml`; its `DATE` is their `<lastmod>`.
+
+```
+python3 make-pages.py            # write them
+python3 make-pages.py --check    # are they up to date?
+node test-spelling.mjs ../SYVT   # are the practice sheets and their answers right?
+```
+
+The files beside `index.html` serve all three pages, so a script that names a
+file has to start from the site's root (`ROOT` in `syvt.js`, `BASE` in
+`sfx.js`), never from the page.
+
+The panel's last line names the maker, the address to write to, the privacy
+page and the spelling worksheets, each in the page's language. It is there before a
+round and not over one: with the score on it the panel fills the field.
+
+## The tricky words
+
+`commonly-misspelled-words.html`, `de/schwierige-woerter.html` and
+`fr/mots-difficiles.html`: words that children often misspell, sorted by
+rule, with a practice sheet to print and its answers. They are useful without
+the game and look like the legal pages (`legal.css`, plus `spelling.css`).
+
+- The texts and the groups are in `pages/en.py`, `de.py` and `fr.py`.
+  `make-pages.py` stops at a word or a misspelling that is not in `words.js`,
+  levels 1 to 4, or at a misspelling that is a word of its own there.
+- `spelling.js` makes a sheet from the words it reads off the page and a
+  five-digit number, printed on the sheet and on its answers and kept in the
+  address. It sends and stores nothing.
+- `test-spelling.mjs` draws thousands of sheets, reads them back and looks
+  every word and every answer up in the app's own lists.
+- German words that Germany writes with ß stand in the group `ss` only, in
+  both forms, and the sheet can be had in either spelling. The other texts
+  avoid such words.
+
 ## Which store
 
 SYVT+ is sold in the app, through the App Store on an iPhone or an iPad and
@@ -151,7 +197,7 @@ never in the Simulator, and never again once closed. Done on 21 December 2026,
 with the iPhone app's release: the tag holds `6835466219`, and the
 structured data names iOS and the App Store's page beside Google Play.
 
-The banner is on the game page only. Whoever reads the legal pages, the help
+The banner is on the three start pages only. Whoever reads the legal pages, the help
 page or a 404 came from the store or the app, and is not sold the app a
 second time. Safari shows it above the page, and closing it makes the page
 taller; the field re-measures on that resize as on any other, mid-round
@@ -696,8 +742,8 @@ contact details on the EU product pages is App Store Connect's.
 
 ### Languages
 
-The game and the help pages speak English, German and French on one page
-each. The two legal pages have a page per language, as on vivevo.net, because
+The help pages speak English, German and French on one page each. The two
+legal pages have a page per language, as on vivevo.net, because
 a store's reviewer and a parent each read them in their own:
 
 | | English | German | French |
@@ -714,8 +760,9 @@ The German and French pages share their link preview with the store listings:
 `og-de.jpg` and `og-fr.jpg` are the Play feature graphics
 (`store/play/feature-1024x500-{de,fr}.png` in the app repo), saved as JPEG so
 that a messenger fetches them. `404.html` says its two lines in all three
-languages and sends `/de` and `/fr` to the game, which picks the reader's
-language itself.
+languages. `/de/` and `/fr/` are the game's own pages in those languages (see
+**The three start pages**), and the "home" links of the German and French
+pages lead there.
 
 The translations follow the app's own words in each language
 (the `*_strings.dart` files and `lib/ui/overlays.dart`, and the de-DE and

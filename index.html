@@ -7,15 +7,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>SYVT — spelling practice game</title>
 <link rel="canonical" href="https://syvt.me/">
+<!-- The game has an address per language: this page, which opens in the
+     visitor's own, and de/ and fr/, which make-pages.py writes from this
+     file (README, "The three start pages"). -->
+<link rel="alternate" hreflang="en" href="https://syvt.me/">
+<link rel="alternate" hreflang="de" href="https://syvt.me/de/">
+<link rel="alternate" hreflang="fr" href="https://syvt.me/fr/">
+<link rel="alternate" hreflang="x-default" href="https://syvt.me/">
 <meta name="description" content="SYVT &mdash; words fall, you sort them. Swipe right if it is spelled correctly, left if it is not. Two sides, one game: a meadow and a galaxy for the children, a quiet page for the grown-ups. Play the free levels here; SYVT+ is in the app.">
 <!-- Safari's Smart App Banner, and the one place the App Store's id for SYVT
      lives: syvt.js reads it from this tag to send an iPhone or an iPad to the
      App Store. Live since the iPhone app's release (21 December 2026);
      commented out, or holding a placeholder, it switches off the banner and
      the App Store's links together, and an iPhone or an iPad is offered no
-     store at all (README, "Which store"). Only on this page: whoever reads
-     the legal pages, the help page or the 404 came from the store or the
-     app already. -->
+     store at all (README, "Which store"). Only on the start pages: whoever
+     reads the legal pages, the help page or the 404 came from the store or
+     the app already. -->
 <meta name="apple-itunes-app" content="app-id=6835466219">
 <meta name="theme-color" content="#1a1546">
 <!-- The tab icon is the mascot, rendered by make-icons.mjs from
@@ -278,6 +285,16 @@
         </a>
         <a id="storeLinkMore" class="store" href="https://play.google.com/store/apps/details?id=io.a51.syvt" target="_blank" rel="noopener noreferrer" hidden></a>
       </div>
+
+      <!-- Who makes this, how to reach them, and what is done with data. The
+           words are syvt.js's to change with the language, the addresses of
+           the two pages with them. -->
+      <footer id="foot">
+        <span><span id="footBy">Made by</span> <a href="https://a51.io/" rel="noopener">A51</a></span>
+        <a href="mailto:hi@a51.io">hi@a51.io</a>
+        <a id="footPrivacy" href="privacy.html">Privacy</a>
+        <a id="footWords" href="commonly-misspelled-words.html">Spelling worksheets</a>
+      </footer>
     </div>
   </div>
 
