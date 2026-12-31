@@ -43,7 +43,7 @@ T = {
          "pigeon/pigon plongeon/plongon bourgeon/bourgon courageux/couragueux guitare/gitare guirlande/girlande fatigué/fatigé baguette/bagette catalogue/cataloge bilingue/bilinge aiguiser/aigiser"),
         ("s", "s ou ss", "En général, un seul s entre deux voyelles se prononce « z » : maison. Pour qu’il garde le son « s », on le double : boisson. C’est toute la différence entre un poison et un poisson. Le son « s » peut aussi s’écrire ç : leçon, glaçon.",
          "maison/maisson saison/saisson cuisine/cuissine voisin/voissin chaise/chaisse chemise/chemisse boisson/boison buisson/buison brosse/brose blessure/blesure tousser/touser vaisselle/vaiselle"),
-        ("en", "en ou an", "Les deux se prononcent pareil. Les adverbes en -ment, comme vraiment, et presque tous les noms comme vêtement s’écrivent avec en. Mais on écrit un aimant, un diamant. Les autres mots s’apprennent un par un.",
+        ("en", "en ou an", "Les deux se prononcent pareil. Les adverbes en -ment, comme vraiment, et presque tous les noms qui finissent par le même son, comme vêtement, s’écrivent avec en. Mais on écrit un aimant, un diamant. Les autres mots s’apprennent un par un.",
          "vraiment/vraimant seulement/seulemant tellement/tellemant lentement/lentemant vêtement/vêtemant enfant/anfant pendant/pandant ensuite/ansuite serpent/serpant dimanche/dimenche branche/brenche langue/lengue"),
         ("ph", "ph pour le son « f »", "Ces mots viennent du grec, qui a une lettre à part pour ce son. En français, elle est devenue ph. Mais fantôme et fantastique, venus du grec eux aussi, s’écrivent avec f.",
          "éléphant/éléfant téléphone/téléfone dauphin/daufin pharmacie/farmacie phoque/foque phrase/frase orphelin/orfelin physique/fysique"),

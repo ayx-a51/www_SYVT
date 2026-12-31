@@ -1563,7 +1563,8 @@
     // reader picks its voice by it, and a browser reads it to decide whether
     // to offer a translation of German it has been told is English.
     document.documentElement.lang = lang;
-    document.title = s.title;
+    // the root keeps the title it is found under; de/ and fr/ change theirs
+    if (PAGE_LANG) document.title = s.title;
     applyFoot(s);
     for (var a = 0; a < audPills.length; a++) {
       audPills[a].querySelector('[data-role="label"]').textContent =
