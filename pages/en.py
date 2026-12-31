@@ -53,7 +53,7 @@ T = {
     "after": [
         "You may print and copy the sheets for your family or your class. They are made in your own browser: the page sends nothing and stores nothing.",
         "The words come from <a href=\"{home}\">SYVT</a>, our spelling game, where they fall from the sky and you sort the right ones from the wrong ones. The first four levels are free.",
-        "Have you found a mistake? Write to <a href=\"mailto:hi@a51.io\">hi@a51.io</a>.",
+        "Have you found a mistake? Write to <a href=\"mailto:hi@SYVT.me\">hi@SYVT.me</a>.",
     ],
     "foot": [("{home}", "Home"), ("privacy.html", "Privacy"), ("support.html", "Help")],
     "ui": {

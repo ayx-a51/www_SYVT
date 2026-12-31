@@ -292,7 +292,7 @@ def words_page(lang, texts, words):
     add("  </section>\n\n</main>\n\n<footer>\n  <div class=\"wrap frow\">")
     for there, text in t["foot"]:
         add('    <a href="%s">%s</a>' % (fill(there), esc(text)))
-    add('    <a href="mailto:hi@a51.io">hi@a51.io</a>\n    <span class="copy">&copy; <a href="https://a51.io">A51</a></span>\n  </div>\n</footer>\n')
+    add('    <a href="mailto:hi@SYVT.me">hi@SYVT.me</a>\n    <span class="copy">&copy; <a href="https://a51.io">A51</a></span>\n  </div>\n</footer>\n')
     add('<script type="application/json" id="ui">%s</script>\n<script src="%sspelling.js"></script>\n</body>\n</html>' % (
         json.dumps(t["ui"], ensure_ascii=False).replace("</", "<\\/"), up))
     return "\n".join(o) + "\n"

@@ -57,7 +57,7 @@ T = {
     "after": [
         "Du darfst die Blätter für deine Familie und deine Klasse ausdrucken und kopieren. Sie entstehen in deinem Browser: Die Seite sendet nichts und speichert nichts.",
         "Die Wörter stammen aus <a href=\"{home}\">SYVT</a>, unserem Rechtschreibspiel. Dort fallen sie vom Himmel, und du trennst die richtigen von den falschen. Die ersten vier Level sind gratis.",
-        "Hast du einen Fehler gefunden? Schreib an <a href=\"mailto:hi@a51.io\">hi@a51.io</a>.",
+        "Hast du einen Fehler gefunden? Schreib an <a href=\"mailto:hi@SYVT.me\">hi@SYVT.me</a>.",
     ],
     "foot": [("{home}", "Startseite"), ("datenschutz.html", "Datenschutz"), ("../support.html#de", "Hilfe")],
     "ui": {

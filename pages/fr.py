@@ -55,7 +55,7 @@ T = {
     "after": [
         "Vous pouvez imprimer et photocopier les fiches pour votre famille ou votre classe. Elles sont créées dans votre navigateur : la page n’envoie rien et n’enregistre rien.",
         "Les mots viennent de <a href=\"{home}\">SYVT</a>, notre jeu d’orthographe, où ils tombent du ciel : à vous de séparer les mots bien écrits des autres. Les quatre premiers niveaux sont gratuits.",
-        "Vous avez trouvé une erreur ? Écrivez à <a href=\"mailto:hi@a51.io\">hi@a51.io</a>.",
+        "Vous avez trouvé une erreur ? Écrivez à <a href=\"mailto:hi@SYVT.me\">hi@SYVT.me</a>.",
     ],
     "foot": [("{home}", "Accueil"), ("confidentialite.html", "Confidentialité"), ("../support.html#fr", "Aide")],
     "ui": {
